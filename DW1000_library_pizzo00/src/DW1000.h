@@ -245,7 +245,7 @@ public:
 	static void         setData(byte data[], uint16_t n);
 	static void         setData(const String& data);
 	static void         getData(byte data[], uint16_t n);
-	static void         getData(String& data);
+	static bool 		getData(byte data[], uint16_t maxLength, uint16_t& dataLength);
 	static uint16_t     getDataLength();
 	static void         getTransmitTimestamp(DW1000Time& time);
 	static void         getReceiveTimestamp(DW1000Time& time);
@@ -472,7 +472,11 @@ public:
 	static boolean _debounceClockEnabled;
 
 	/* Arduino interrupt handler */
-	static void handleInterrupt();
+	static TaskHandle_t xHandleUwbInterrupt;
+	static SemaphoreHandle_t interruptSemaphore;
+	static void processInterrupt(void *pvParameter);
+
+	static IRAM_ATTR void handleInterrupt();
 	
 	/* Allow MAC frame filtering . */
 	// TODO auto-acknowledge
